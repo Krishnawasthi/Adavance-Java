@@ -1,5 +1,7 @@
 package com.bigbasket.service;
 
+import java.time.LocalDate;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,8 +13,7 @@ import com.bigbasket.request.OrderRequest;
 @Service
 public class OrderService {
 
-	@Service
-	public class BookingService {
+	
 
 		@Autowired
 		OrderRepository orderRepository;
@@ -21,26 +22,32 @@ public class OrderService {
 			System.out.println("BookingService.doRideBooking()::::::::::::::::::::::::::::::");
 
 			Order order = new Order();
+			  order.setCustomerName(orderRequest.getCustomerName());
+		        order.setMobileNumber(orderRequest.getMobileNumber());
+		        order.setProductName(orderRequest.getProductName());
+		        order.setQuantity(orderRequest.getQuantity());
+		        order.setDeliveryAddress(orderRequest.getDeliveryAddress());
 
-			order.setCustomerName(orderRequest.getCustomerName());
-			order.setDeliveryAddress(orderRequest.getDeliveryAddress());
-			order.setMobileNumber(orderRequest.getMobileNumber());
-			order.setOrderDate(orderRequest.getOrderDate());
-			order.setProductName(orderRequest.getProductName());
-			order.setQuantity(orderRequest.getQuantity());
-			order.setOrderStatus(orderRequest.getOrderStatus());
+		        // Set order date and status from backend
+		        order.setOrderDate(LocalDate.now());
+		        order.setOrderStatus("PLACED");
 
-			Order orderResponse = orderRepository.save(order);
 
-			if (orderResponse.getOrderId() > 0) {
-				System.out.println(" order  done.. and booking id is : " + orderResponse.getOrderId());
-			}
+			
+			//saving the order in database
+			Order savedOrder = orderRepository.save(order);
 
+			
+				System.out.println(" order  done.. and booking id is : " + savedOrder.getOrderId());
+			
+
+			
+			//preparing response
 			OrderResponse response = new OrderResponse();
 
-			response.setOrderId(orderResponse.getOrderId() +"");
-			response.setOrderStatus("CONFIRMED");
-			response.setCustomerName(bookingEntityResponse.getCustomerName());
+		  response.setOrderId(String.valueOf(savedOrder.getOrderId()));
+	        response.setOrderStatus(savedOrder.getOrderStatus());
+	        response.setCustomerName(savedOrder.getCustomerName());
 
 			return response;
 		}
