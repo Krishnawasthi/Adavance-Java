@@ -2,6 +2,7 @@ package com.rapido.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,11 +18,11 @@ public class BookingController {
 	@Autowired
 	BookingService bookingService;
     @PostMapping("book")
-	public String bookRide(@ModelAttribute BookingRequest bookingrequest ) {
+	public String bookRide(@ModelAttribute BookingRequest bookingrequest, Model model ) {
 		System.out.println("BookingController.bookRide().....................");
 		
 	BookingResponse reponse =	bookingService.doRideBooking(bookingrequest);
-		
+		model.addAttribute("bookingResponse", reponse);
 		return "booking-confirmation";
 		
 		

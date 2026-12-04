@@ -18,18 +18,26 @@ public class BookingService {
 		System.out.println("BookingService.doRideBooking..................");
 		 
 		BookingEntity bookingEntity = new BookingEntity();
-		bookingEntity.setCustomerName(bookingEntity.getCustomerName());
-		bookingEntity.setDropLocation(bookingEntity.getDropLocation());
-		bookingEntity.setPickupLocation(bookingEntity.getPickupLocation());
-		bookingEntity.setEstimatedFare(bookingEntity.getEstimatedFare());
-		bookingEntity.setVehicleType(bookingEntity.getVehicleType());
+		
+
+		bookingEntity.setCustomerName(bookingRequest.getCustomerName());
+		bookingEntity.setDropLocation(bookingRequest.getDropLocation());
+		bookingEntity.setPickupLocation(bookingRequest.getPickupLocation());
+		bookingEntity.setEstimatedFare(bookingRequest.getEstimatedFare());
+		bookingEntity.setVehicleType(bookingRequest.getVehicleType());
 		
 	BookingEntity bookingEntityResponse = bookingRepository.save(bookingEntity);
 	if(bookingEntityResponse.getId() > 0 ) {
 		
 		System.out.println("Booking done.... your booking id is  "+ bookingEntityResponse.getId());
 	}
-		return new BookingResponse();
+	
+	BookingResponse response = new  BookingResponse();
+	
+	response.setBookingId(bookingEntityResponse.getId()+"");
+	response.setBookingStatus("CONFIRMED");
+	response.setCustomerName(bookingEntityResponse.getCustomerName());
+	return response;
 		
 	}
 

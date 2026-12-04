@@ -4,8 +4,14 @@ public class BookingResponse {
 
     private String bookingId;
     private String bookingStatus;
-    private String captainName;
-    private String captainMobileNumber;
+    private String customerName;
+    public String getCustomerName() {
+		return customerName;
+	}
+	public void setCustomerName(String customerName) {
+		this.customerName = customerName;
+	}
+	private String captainMobileNumber;
     private double finalFare;
     
 	public String getBookingId() {
@@ -20,12 +26,7 @@ public class BookingResponse {
 	public void setBookingStatus(String bookingStatus) {
 		this.bookingStatus = bookingStatus;
 	}
-	public String getCaptainName() {
-		return captainName;
-	}
-	public void setCaptainName(String captainName) {
-		this.captainName = captainName;
-	}
+	
 	public String getCaptainMobileNumber() {
 		return captainMobileNumber;
 	}
