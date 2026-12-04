@@ -1,7 +1,4 @@
-
 package com.bigbasket.contoller;
-
-import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -10,37 +7,30 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
-import com.bigbasket.entity.Order;
-import com.bigbasket.repository.OrderRepository;
+import com.bigbasket.request.OrderRequest;
+import com.bigbasket.reponse.OrderResponse;
+import com.bigbasket.service.OrderService;
 
 @Controller
 public class OrderTrackingController {
 
     @Autowired
-    private OrderRepository orderRepository;
+    private OrderService orderService;
 
-    // Open the Place Order page
     @GetMapping("/")
     public String showOrderForm(Model model) {
-
-        model.addAttribute("order", new Order());
-
+        model.addAttribute("orderRequest", new OrderRequest());
         return "place-order";
     }
 
-    // Save the order
     @PostMapping("/place-order")
-    public String placeOrder(@ModelAttribute("order") Order order,
-                            Model model) {
+    public String placeOrder(
+            @ModelAttribute("orderRequest") OrderRequest orderRequest,
+            Model model) {
 
-        order.setOrderDate(LocalDate.now());
-        order.setOrderStatus("PLACED");
-
-        Order savedOrder = orderRepository.save(order);
-
-        model.addAttribute("order", savedOrder);
+        OrderResponse response = orderService.doRideBooking(orderRequest);
+        model.addAttribute("response", response);
 
         return "order-success";
     }
 }
-

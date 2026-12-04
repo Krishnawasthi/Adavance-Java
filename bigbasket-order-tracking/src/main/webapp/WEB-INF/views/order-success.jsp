@@ -3,10 +3,14 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
+    <title>Order Placed</title>
 </head>
 <body>
+    <h2>Order placed successfully!</h2>
+    <p>Order ID: ${response.orderId}</p>
+    <p>Customer: ${response.customerName}</p>
+    <p>Status: ${response.orderStatus}</p>
 
+    <a href="${pageContext.request.contextPath}/">Place another order</a>
 </body>
 </html>
