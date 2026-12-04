@@ -8,7 +8,7 @@
 <body>
     <h2>Place Order</h2>
 
-    <form action="${pageContext.request.contextPath}/place-order" method="post">
+   <form action="<%= request.getContextPath() %>/place-order" method="post">
         Customer Name: <input type="text" name="customerName" required><br><br>
         Mobile Number: <input type="text" name="mobileNumber" required><br><br>
         Product Name: <input type="text" name="productName" required><br><br>

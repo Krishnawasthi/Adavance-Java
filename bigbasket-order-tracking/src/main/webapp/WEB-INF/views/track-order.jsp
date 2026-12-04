@@ -10,8 +10,8 @@
 
     <h2>Track Your Order</h2>
 
-    <form action="${pageContext.request.contextPath}/track-order"
-          method="post">
+    <form action="<%= request.getContextPath() %>/track-order"
+      method="post">
 
         <label>Order ID:</label>
         <input type="number" name="orderId" min="1" required>
