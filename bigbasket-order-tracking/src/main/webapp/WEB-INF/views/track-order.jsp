@@ -1,3 +1,4 @@
+
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -12,23 +13,21 @@
     <form action="${pageContext.request.contextPath}/track-order"
           method="post">
 
-        Order ID:
-        <input type="number" name="orderId" required>
+        <label>Order ID:</label>
+        <input type="number" name="orderId" min="1" required>
 
         <button type="submit">Track Order</button>
     </form>
 
     <p>${message}</p>
 
-    <c:if test="${not empty order}">
-        <h3>Order Details</h3>
-        <p>Order ID: ${order.orderId}</p>
-        <p>Customer: ${order.customerName}</p>
-        <p>Product: ${order.productName}</p>
-        <p>Quantity: ${order.quantity}</p>
-        <p>Order Date: ${order.orderDate}</p>
-        <p>Status: ${order.orderStatus}</p>
-    </c:if>
+    <h3>Order Details</h3>
+    <p>Order ID: ${order.orderId}</p>
+    <p>Customer: ${order.customerName}</p>
+    <p>Product: ${order.productName}</p>
+    <p>Quantity: ${order.quantity}</p>
+    <p>Order Date: ${order.orderDate}</p>
+    <p>Status: ${order.orderStatus}</p>
 
     <a href="${pageContext.request.contextPath}/">Back to Home</a>
 
