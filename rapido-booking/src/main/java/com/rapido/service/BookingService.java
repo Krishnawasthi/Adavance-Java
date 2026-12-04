@@ -1,12 +1,14 @@
 package com.rapido.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.rapido.entity.BookingEntity;
 import com.rapido.repository.BookingRepository;
 import com.rapido.request.BookingRequest;
 import com.rapido.response.BookingResponse;
 
+@Service
 public class BookingService {
 	
 	@Autowired
