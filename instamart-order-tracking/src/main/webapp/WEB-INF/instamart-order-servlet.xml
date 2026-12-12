@@ -1,336 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <beans xmlns="http://www.springframework.org/schema/beans"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns:context="http://www.springframework.org/schema/context"
-	xmlns:jpa="http://www.springframework.org/schema/data/jpa"
-	xmlns:tx="http://www.springframework.org/schema/tx"
-	xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:jpa="http://www.springframework.org/schema/data/jpa"
 
-	xsi:schemaLocation="
+       xsi:schemaLocation="
        http://www.springframework.org/schema/beans
        https://www.springframework.org/schema/beans/spring-beans.xsd
 
        http://www.springframework.org/schema/context
        https://www.springframework.org/schema/context/spring-context.xsd
 
-       http://www.springframework.org/schema/data/jpa
-       https://www.springframework.org/schema/data/jpa/spring-jpa.xsd
-
        http://www.springframework.org/schema/tx
        https://www.springframework.org/schema/tx/spring-tx.xsd
 
        http://www.springframework.org/schema/mvc
-       https://www.springframework.org/schema/mvc/spring-mvc.xsd">
-
-	<!-- Component Scanning -->
-	<context:component-scan base-package="com.instamart" />
-
-	<!-- Spring MVC Configuration -->
-	<mvc:annotation-driven />
-
-	
-<!-- View Resolver -->
-<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
-    <property name="prefix" value="/WEB-INF/views/" />
-    <property name="suffix" value=".jsp" />
-</bean>
-
-<!-- Load Database Properties -->
-<context:property-placeholder
-    location="classpath:application.properties" />
-
-	<!-- DataSource Configuration -->
-	<bean id="dataSource"
-		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
-
-		<property name="driverClassName"
-			value="com.mysql.cj.jdbc.Driver" />
-
-		<property name="url"
-			value="jdbc:mysql://localhost:3306/<?xml version="1.0" encoding="UTF-8"?>
-
-<beans xmlns="http://www.springframework.org/schema/beans"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns:context="http://www.springframework.org/schema/context"
-	xmlns:jpa="http://www.springframework.org/schema/data/jpa"
-	xmlns:tx="http://www.springframework.org/schema/tx"
-	xmlns:mvc="http://www.springframework.org/schema/mvc"
-
-	xsi:schemaLocation="
-       http://www.springframework.org/schema/beans
-       https://www.springframework.org/schema/beans/spring-beans.xsd
-
-       http://www.springframework.org/schema/context
-       https://www.springframework.org/schema/context/spring-context.xsd
+       https://www.springframework.org/schema/mvc/spring-mvc.xsd
 
        http://www.springframework.org/schema/data/jpa
-       https://www.springframework.org/schema/data/jpa/spring-jpa.xsd
+       https://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
 
-       http://www.springframework.org/schema/tx
-       https://www.springframework.org/schema/tx/spring-tx.xsd
+    <!-- 1. Scan Spring Components -->
+    <context:component-scan base-package="com.instamart" />
 
-       http://www.springframework.org/schema/mvc
-       https://www.springframework.org/schema/mvc/spring-mvc.xsd">
+    <!-- 2. Enable Spring MVC Annotations -->
+    <mvc:annotation-driven />
 
-	<!-- Component Scanning -->
-	<context:component-scan base-package="com.ola" />
+    <!-- 3. Configure JSP View Resolver -->
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp" />
+    </bean>
 
-	<!-- Spring MVC Configuration -->
-	<mvc:annotation-driven />
+    <!-- 4. Load Database Properties -->
+    <context:property-placeholder
+        location="classpath:application.properties" />
 
-	
-<!-- View Resolver -->
-<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
-    <property name="prefix" value="/WEB-INF/views/" />
-    <property name="suffix" value=".jsp" />
-</bean>
+    <!-- 5. Configure DataSource -->
+    <bean id="dataSource"
+          class="org.springframework.jdbc.datasource.DriverManagerDataSource">
 
-<!-- Load Database Properties -->
-<context:property-placeholder
-    location="classpath:application.properties" />
+        <property name="driverClassName" value="${db.driver}" />
+        <property name="url" value="${db.url}" />
+        <property name="username" value="${db.username}" />
+        <property name="password" value="${db.password}" />
 
-	<!-- DataSource Configuration -->
-	<bean id="dataSource"
-		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+    </bean>
 
-		<property name="driverClassName"
-			value="com.mysql.cj.jdbc.Driver" />
+    <!-- 6. Configure Hibernate JPA Vendor Adapter -->
+    <bean id="jpaVendorAdapter"
+          class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
 
-		<property name="url"
-			value="jdbc:mysql://localhost:3306/<?xml version="1.0" encoding="UTF-8"?>
+        <property name="databasePlatform"
+                  value="${hibernate.dialect}" />
 
-<beans xmlns="http://www.springframework.org/schema/beans"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns:context="http://www.springframework.org/schema/context"
-	xmlns:jpa="http://www.springframework.org/schema/data/jpa"
-	xmlns:tx="http://www.springframework.org/schema/tx"
-	xmlns:mvc="http://www.springframework.org/schema/mvc"
+        <property name="showSql"
+                  value="${hibernate.show_sql}" />
 
-	xsi:schemaLocation="
-       http://www.springframework.org/schema/beans
-       https://www.springframework.org/schema/beans/spring-beans.xsd
+    </bean>
 
-       http://www.springframework.org/schema/context
-       https://www.springframework.org/schema/context/spring-context.xsd
+    <!-- 7. Configure Entity Manager Factory -->
+    <bean id="entityManagerFactory"
+          class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
 
-       http://www.springframework.org/schema/data/jpa
-       https://www.springframework.org/schema/data/jpa/spring-jpa.xsd
+        <property name="dataSource" ref="dataSource" />
 
-       http://www.springframework.org/schema/tx
-       https://www.springframework.org/schema/tx/spring-tx.xsd
+        <property name="packagesToScan"
+                  value="com.instamart.entity" />
 
-       http://www.springframework.org/schema/mvc
-       https://www.springframework.org/schema/mvc/spring-mvc.xsd">
+        <property name="jpaVendorAdapter"
+                  ref="jpaVendorAdapter" />
 
-	<!-- Component Scanning -->
-	<context:component-scan base-package="com.ola" />
+        <property name="jpaProperties">
+            <props>
+                <prop key="hibernate.hbm2ddl.auto">
+                    ${hibernate.hbm2ddl.auto}
+                </prop>
 
-	<!-- Spring MVC Configuration -->
-	<mvc:annotation-driven />
+                <prop key="hibernate.format_sql">
+                    ${hibernate.format_sql}
+                </prop>
+            </props>
+        </property>
 
-	
-<!-- View Resolver -->
-<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
-    <property name="prefix" value="/WEB-INF/views/" />
-    <property name="suffix" value=".jsp" />
-</bean>
+    </bean>
 
-<!-- Load Database Properties -->
-<context:property-placeholder
-    location="classpath:application.properties" />
+    <!-- 8. Enable Spring Data JPA Repository Scanning -->
+    <jpa:repositories
+        base-package="com.instamart.dao"
+        entity-manager-factory-ref="entityManagerFactory"
+        transaction-manager-ref="transactionManager" />
 
-	<!-- DataSource Configuration -->
-	<bean id="dataSource"
-		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+    <!-- 9. Configure Transaction Manager -->
+    <bean id="transactionManager"
+          class="org.springframework.orm.jpa.JpaTransactionManager">
 
-		<property name="driverClassName"
-			value="com.mysql.cj.jdbc.Driver" />
+        <property name="entityManagerFactory"
+                  ref="entityManagerFactory" />
 
-		<property name="url"
-			value="jdbc:mysql://localhost:3306/mydata_for_project99" />
+    </bean>
 
-		<property name="username" value="root" />
-
-		<property name="password" value="2270" />
-
-	</bean>
-
-
-
-	<!-- Hibernate JPA Vendor Adapter -->
-	<bean id="jpaVendorAdapter"
-		class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
-
-		<property name="databasePlatform"
-			value="${hibernate.dialect}" />
-		<property name="showSql" value="${hibernate.show_sql}" />
-
-	</bean>
-
-	<!-- Entity Manager Factory -->
-	<bean id="entityManagerFactory"
-		class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
-
-		<property name="dataSource" ref="dataSource" />
-
-		<property name="packagesToScan" value="com.ola.entity" />
-
-		<property name="jpaVendorAdapter" ref="jpaVendorAdapter" />
-
-		<property name="jpaProperties">
-			<props>
-				<prop key="hibernate.hbm2ddl.auto">
-					${hibernate.hbm2ddl.auto}
-				</prop>
-				<prop key="hibernate.format_sql">
-					${hibernate.format_sql}
-				</prop>
-			</props>
-		</property>
-
-	</bean>
-
-	<!-- Enable Spring Data JPA Repositories -->
-	<jpa:repositories base-package="com.ola.repository"
-		entity-manager-factory-ref="entityManagerFactory"
-		transaction-manager-ref="transactionManager" />
-
-	<!-- Transaction Manager -->
-	<bean id="transactionManager"
-		class="org.springframework.orm.jpa.JpaTransactionManager">
-
-		<property name="entityManagerFactory"
-			ref="entityManagerFactory" />
-
-	</bean>
-
-	<!-- Enable Transaction Management -->
-	<tx:annotation-driven
-		transaction-manager="transactionManager" />
-
-</beans>
-" />
-
-		<property name="username" value="root" />
-
-		<property name="password" value="2270" />
-
-	</bean>
-
-
-
-	<!-- Hibernate JPA Vendor Adapter -->
-	<bean id="jpaVendorAdapter"
-		class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
-
-		<property name="databasePlatform"
-			value="${hibernate.dialect}" />
-		<property name="showSql" value="${hibernate.show_sql}" />
-
-	</bean>
-
-	<!-- Entity Manager Factory -->
-	<bean id="entityManagerFactory"
-		class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
-
-		<property name="dataSource" ref="dataSource" />
-
-		<property name="packagesToScan" value="com.instamart.entity" />
-
-		<property name="jpaVendorAdapter" ref="jpaVendorAdapter" />
-
-		<property name="jpaProperties">
-			<props>
-				<prop key="hibernate.hbm2ddl.auto">
-					${hibernate.hbm2ddl.auto}
-				</prop>
-				<prop key="hibernate.format_sql">
-					${hibernate.format_sql}
-				</prop>
-			</props>
-		</property>
-
-	</bean>
-
-	<!-- Enable Spring Data JPA Repositories -->
-	<jpa:repositories base-package="com.ola.repository"
-		entity-manager-factory-ref="entityManagerFactory"
-		transaction-manager-ref="transactionManager" />
-
-	<!-- Transaction Manager -->
-	<bean id="transactionManager"
-		class="org.springframework.orm.jpa.JpaTransactionManager">
-
-		<property name="entityManagerFactory"
-			ref="entityManagerFactory" />
-
-	</bean>
-
-	<!-- Enable Transaction Management -->
-	<tx:annotation-driven
-		transaction-manager="transactionManager" />
-
-</beans>
-" />
-
-		<property name="username" value="root" />
-
-		<property name="password" value="2270" />
-
-	</bean>
-
-
-
-	<!-- Hibernate JPA Vendor Adapter -->
-	<bean id="jpaVendorAdapter"
-		class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
-
-		<property name="databasePlatform"
-			value="${hibernate.dialect}" />
-		<property name="showSql" value="${hibernate.show_sql}" />
-
-	</bean>
-
-	<!-- Entity Manager Factory -->
-	<bean id="entityManagerFactory"
-		class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
-
-		<property name="dataSource" ref="dataSource" />
-
-		<property name="packagesToScan" value="com.ola.entity" />
-
-		<property name="jpaVendorAdapter" ref="jpaVendorAdapter" />
-
-		<property name="jpaProperties">
-			<props>
-				<prop key="hibernate.hbm2ddl.auto">
-					${hibernate.hbm2ddl.auto}
-				</prop>
-				<prop key="hibernate.format_sql">
-					${hibernate.format_sql}
-				</prop>
-			</props>
-		</property>
-
-	</bean>
-
-	<!-- Enable Spring Data JPA Repositories -->
-	<jpa:repositories base-package="com.ola.repository"
-		entity-manager-factory-ref="entityManagerFactory"
-		transaction-manager-ref="transactionManager" />
-
-	<!-- Transaction Manager -->
-	<bean id="transactionManager"
-		class="org.springframework.orm.jpa.JpaTransactionManager">
-
-		<property name="entityManagerFactory"
-			ref="entityManagerFactory" />
-
-	</bean>
-
-	<!-- Enable Transaction Management -->
-	<tx:annotation-driven
-		transaction-manager="transactionManager" />
+    <!-- 10. Enable Transaction Management -->
+    <tx:annotation-driven
+        transaction-manager="transactionManager" />
 
 </beans>
