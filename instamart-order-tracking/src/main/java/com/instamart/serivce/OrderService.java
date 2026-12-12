@@ -57,7 +57,7 @@ public class OrderService {
 
 		if (order == null) {
 
-			throw new IllegalArgumentException("Order datails are nrequired");
+			throw new IllegalArgumentException("Order datails are required");
 
 		}
 
