@@ -7,6 +7,10 @@
   <version>0.0.1-SNAPSHOT</version>
   <name>instamart-order-tracking Maven Webapp</name>
   <url>http://maven.apache.org</url>
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+</properties>
   <dependencies>
   <!-- Source: https://mvnrepository.com/artifact/org.springframework/spring-webmvc -->
 <dependency>
@@ -55,6 +59,31 @@
       <version>3.8.1</version>
       <scope>test</scope>
     </dependency>
+    <!-- Servlet + JSP (Tomcat provides these at runtime) -->
+<dependency>
+    <groupId>jakarta.servlet</groupId>
+    <artifactId>jakarta.servlet-api</artifactId>
+    <version>6.0.0</version>
+    <scope>provided</scope>
+</dependency>
+<dependency>
+    <groupId>jakarta.servlet.jsp</groupId>
+    <artifactId>jakarta.servlet.jsp-api</artifactId>
+    <version>3.1.1</version>
+    <scope>provided</scope>
+</dependency>
+
+<!-- JSTL (needed for the c:if tags) -->
+<dependency>
+    <groupId>jakarta.servlet.jsp.jstl</groupId>
+    <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+    <version>3.0.0</version>
+</dependency>
+<dependency>
+    <groupId>org.glassfish.web</groupId>
+    <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+    <version>3.0.1</version>
+</dependency>
   </dependencies>
   <build>
     <finalName>instamart-order-tracking</finalName>
