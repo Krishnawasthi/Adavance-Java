@@ -7,11 +7,4 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class OrderController {
    
 	
-	@GetMapping("/orderStatus")
-	public String orderStatus() {
-		System.out.println("OrderController.orderStatus().............");
-		return "order status : placed";
-	
-		
-	}
 }
