@@ -87,7 +87,7 @@
 	</bean>
 
 	<!-- Enable Spring Data JPA Repositories -->
-	<jpa:repositories base-package="com.instamart.repository"
+	<jpa:repositories base-package="com.instamart.dao"
 		entity-manager-factory-ref="entityManagerFactory"
 		transaction-manager-ref="transactionManager" />
 
