@@ -1,0 +1,13 @@
+$kind: http-request
+name: ""
+url: http://localhost:8081/instamart-order-tracking/place-order
+method: POST
+body:
+  type: urlencoded
+  content:
+    customerName: Krishna
+    mobileNumber: "9876543210"
+    productName: Milk
+    quantity: "2"
+    deliveryAddress: Bengaluru
+order: 1000

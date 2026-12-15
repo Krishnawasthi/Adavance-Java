@@ -1,0 +1,9 @@
+$kind: http-request
+name: ""
+url: http://localhost:8081/instamart-order-tracking/track-order
+method: GET
+body:
+  type: urlencoded
+  content:
+    orderId: ORD1004
+order: 1000
