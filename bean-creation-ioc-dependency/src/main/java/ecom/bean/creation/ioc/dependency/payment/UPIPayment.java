@@ -5,8 +5,8 @@ import org.springframework.stereotype.Component;
 
 import ecom.bean.creation.ioc.dependency.PaymentService;
 
-@Component
-@Qualifier("upi")
+
+//@Qualifier("upi")
 public class UPIPayment implements PaymentService {
 
 	@Override

@@ -7,10 +7,10 @@ import org.springframework.stereotype.Component;
 
 import ecom.bean.creation.ioc.dependency.PaymentService;
 
-@Component
 
+@Component
 @Primary
-@Qualifier("cardPayment")
+//@Qualifier("cardPayment")
 public class CardPayment implements PaymentService {
 
 	@Override
