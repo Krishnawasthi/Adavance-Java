@@ -11,7 +11,7 @@ public class OrderService {
 	PaymentService paymentService;
   
 	@Autowired
-	public OrderService(@Qualifier("upi") PaymentService paymentService) {
+	public OrderService(PaymentService paymentService) {
 		super();
 		this.paymentService = paymentService;
 	}

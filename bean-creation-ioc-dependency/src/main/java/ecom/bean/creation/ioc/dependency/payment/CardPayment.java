@@ -9,6 +9,7 @@ import ecom.bean.creation.ioc.dependency.PaymentService;
 
 @Component
 
+@Primary
 @Qualifier("cardPayment")
 public class CardPayment implements PaymentService {
 
