@@ -14,7 +14,8 @@ public class Product {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer productId;
-	@Column(name = "product Name")
+	@Column(name = "product_name")
+	
 	private String name;
 	private String description;
 	private double price;
