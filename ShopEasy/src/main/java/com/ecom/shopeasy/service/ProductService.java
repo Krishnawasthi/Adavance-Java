@@ -1,5 +1,7 @@
 package com.ecom.shopeasy.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +15,7 @@ public class ProductService {
 	
 	@Autowired
 	ProductRepository productRepository;
-	
+	//----------------------------creating all product---------------------------
 	public ProductResponse addProduct(ProductRequest productRequest) {
 		
 		Product product = new Product();
@@ -45,5 +47,16 @@ public class ProductService {
 		
 	}
 	
-      
+	//---------------------for getting all product----------------------------//
+	
+      public Iterable<Product> getAllProduct(){
+    	  
+    	  
+    	  Iterable<Product> products = productRepository.findAll();
+    	  
+    	  
+    	   return products;
+    	  
+    	  
+      }
 }
