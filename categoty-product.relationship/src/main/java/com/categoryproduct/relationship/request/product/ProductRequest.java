@@ -8,6 +8,7 @@ public class ProductRequest {
     private String prod_desc;
     private String status;
     private long categoryId;
+    
 	public String getName() {
 		return name;
 	}

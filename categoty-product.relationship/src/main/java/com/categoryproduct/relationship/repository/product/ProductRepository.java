@@ -7,4 +7,5 @@ import com.categoryproduct.relationship.entity.product.ProductEntity;
 
 @Repository
 public interface ProductRepository extends CrudRepository<ProductEntity, Long> {
+	
 }
