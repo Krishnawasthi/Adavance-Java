@@ -17,15 +17,11 @@ import com.categoryproduct.relationship.request.product.ProductRequest;
 @Service
 public class CategoryService {
 
-	private final CategoryController categoryController;
-	private final ProductRepository productRepository;
+	
 	@Autowired
 	private CategoryRepository categoryRepository;
 
-	CategoryService(ProductRepository productRepository, CategoryController categoryController) {
-		this.productRepository = productRepository;
-		this.categoryController = categoryController;
-	}
+	
 
 	public String saveCategory(CategoryRequest categoryRequest) {
 
@@ -72,17 +68,20 @@ public class CategoryService {
     
 	}
 	//custom derived method which have some rules to convert this into query
-	public void findCategory(String name) {
+	public String  findCategory(String name) {
 		
-		  List<CategoryEntity> categories = productRepository.findProduct_CategoryByName(name);
-		
+		  List<CategoryEntity> categories = categoryRepository.findProduct_CategoryByName(name);
+		   int totolCategies = 0;
 		  for(CategoryEntity categoryEntity : categories) {
 			  
 			  System.out.println(categoryEntity.getId());
 			  System.out.println(categoryEntity.getName());
 			  
+			  totolCategies++;
+			  
 			  
 		  }
+		  return "found total categories: " +   totolCategies;
 	}
 
 }
