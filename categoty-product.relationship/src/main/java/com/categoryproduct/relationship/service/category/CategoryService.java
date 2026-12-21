@@ -1,5 +1,6 @@
 package com.categoryproduct.relationship.service.category;
 
+import com.categoryproduct.relationship.controller.category.CategoryController;
 import com.categoryproduct.relationship.repository.product.ProductRepository;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,12 +17,14 @@ import com.categoryproduct.relationship.request.product.ProductRequest;
 @Service
 public class CategoryService {
 
+	private final CategoryController categoryController;
 	private final ProductRepository productRepository;
 	@Autowired
 	private CategoryRepository categoryRepository;
 
-	CategoryService(ProductRepository productRepository) {
+	CategoryService(ProductRepository productRepository, CategoryController categoryController) {
 		this.productRepository = productRepository;
+		this.categoryController = categoryController;
 	}
 
 	public String saveCategory(CategoryRequest categoryRequest) {
@@ -68,7 +71,18 @@ public class CategoryService {
     return message;   
     
 	}
-	
-
+	//custom derived method which have some rules to convert this into query
+	public void findCategory(String name) {
+		
+		  List<CategoryEntity> categories = productRepository.findProduct_CategoryByName(name);
+		
+		  for(CategoryEntity categoryEntity : categories) {
+			  
+			  System.out.println(categoryEntity.getId());
+			  System.out.println(categoryEntity.getName());
+			  
+			  
+		  }
+	}
 
 }
