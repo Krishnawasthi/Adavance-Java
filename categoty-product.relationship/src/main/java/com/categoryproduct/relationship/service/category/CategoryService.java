@@ -85,13 +85,13 @@ public class CategoryService {
 			  System.out.println(categoryEntity.getName());
 			  
 			  totolCategies++;
-			  
+		  }
 			  if(totolCategies == 0) {
 				  
 				  throw new CategoryNotFound(" Category not found : "+name);
 				  
 			  }
-		  }
+		  
 		  return "found total categories: " +   totolCategies;
 		  
 		  

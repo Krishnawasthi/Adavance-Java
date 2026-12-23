@@ -17,8 +17,8 @@ public class GlobalExceptionHandler {
         ErrorResponse errorResponse = new ErrorResponse();
 
         errorResponse.setError(e.getMessage());
-        errorResponse.setStatusCode("CNF-432");
-
+        errorResponse.setStatusCode("CategoryNotfound-233");
+        errorResponse.setMessage("Please enter the right Category Name!!");
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(errorResponse);
     }
