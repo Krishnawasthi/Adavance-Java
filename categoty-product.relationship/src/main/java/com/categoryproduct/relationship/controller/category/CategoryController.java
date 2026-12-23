@@ -36,4 +36,12 @@ public class CategoryController {
 		
 	}
 	
+	@GetMapping("getCategory_V1")
+	public String  getCategoreis(@RequestParam int pageNumber, @RequestParam int pageSize) {
+		
+		return categoryService.findCategoreis(pageNumber, pageSize);
+	}
+	
+	
+	
 }

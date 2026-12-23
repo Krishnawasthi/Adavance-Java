@@ -2,10 +2,16 @@ package com.categoryproduct.relationship.service.category;
 
 import com.categoryproduct.relationship.controller.category.CategoryController;
 import com.categoryproduct.relationship.repository.product.ProductRepository;
+
+
 import java.util.ArrayList;
 import java.util.List;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.categoryproduct.relationship.entity.category.CategoryEntity;
@@ -83,5 +89,20 @@ public class CategoryService {
 		  }
 		  return "found total categories: " +   totolCategies;
 	}
-
+  //pagiing-----------------------------------pagination--------------------------------
+	
+	public String findCategoreis(int pageNumber, int pageSize) {
+		
+	Pageable pageable =	PageRequest.of( pageNumber,  pageSize);
+		   
+	Page<CategoryEntity> result = 	categoryRepository.findAll( pageable);
+		
+	for(CategoryEntity categoryEntity : result) {
+		
+		
+		System.out.println("category Id "+ categoryEntity.getId() + "category name "+  categoryEntity.getName() + "status"+  categoryEntity.getStatus() );
+	}
+		return "response";
+				
+	}
 }
