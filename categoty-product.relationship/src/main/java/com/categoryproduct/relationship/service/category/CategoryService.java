@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import com.categoryproduct.relationship.entity.category.CategoryEntity;
 import com.categoryproduct.relationship.entity.product.ProductEntity;
+import com.categoryproduct.relationship.execption.CategoryNotFound;
 import com.categoryproduct.relationship.repository.cateogry.CategoryRepository;
 import com.categoryproduct.relationship.request.category.CategoryRequest;
 import com.categoryproduct.relationship.request.product.ProductRequest;
@@ -85,10 +86,18 @@ public class CategoryService {
 			  
 			  totolCategies++;
 			  
-			  
+			  if(totolCategies == 0) {
+				  
+				  throw new CategoryNotFound(" Category not found : "+name);
+				  
+			  }
 		  }
 		  return "found total categories: " +   totolCategies;
+		  
+		  
 	}
+	
+	
   //pagiing-----------------------------------pagination--------------------------------
 	
 	public String findCategoreis(int pageNumber, int pageSize) {
@@ -100,7 +109,7 @@ public class CategoryService {
 	for(CategoryEntity categoryEntity : result) {
 		
 		
-		System.out.println("category Id "+ categoryEntity.getId() + "category name "+  categoryEntity.getName() + "status"+  categoryEntity.getStatus() );
+		System.out.println("category Id: "+ categoryEntity.getId()+" " + " category name:  "+  categoryEntity.getName()+ " " + "status: "+  categoryEntity.getStatus() );
 	}
 		return "response";
 				
