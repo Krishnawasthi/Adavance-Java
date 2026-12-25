@@ -114,4 +114,11 @@ public class CategoryService {
 		return "response";
 				
 	}
+	
+	public Page<CategoryEntity> getCategory(String name, int page , int size) {
+		
+		
+		Pageable pageable = PageRequest.of(page, size);
+		return categoryRepository.findByName(name, pageable);
+	}
 }
