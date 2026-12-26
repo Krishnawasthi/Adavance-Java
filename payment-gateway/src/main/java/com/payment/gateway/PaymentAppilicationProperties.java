@@ -9,13 +9,13 @@ public class PaymentAppilicationProperties {
   
 	private String type;
 	private int retryCount;
-	private boolean enablePayment;
+	private boolean isEnablePayment;
 	
 	public boolean isEnablePayment() {
-		return enablePayment;
+		return isEnablePayment;
 	}
 	public void setEnablePayment(boolean enablePayment) {
-		this.enablePayment = enablePayment;
+		this.isEnablePayment = enablePayment;
 	}
 	private int timeOut;
 	

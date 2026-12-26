@@ -24,4 +24,14 @@ public class PaymentGateway {
 	public int getTimeOut() {
 		return paymentProperties.getTimeOut();
 	}
+	public boolean isEnablePayment() {
+		return paymentProperties.isEnablePayment();
+	}
+	
+	public void print() {
+		
+		 System.out.println(paymentProperties.getType());
+	        System.out.println(paymentProperties.getRetryCount());
+	        System.out.println(paymentProperties.getTimeOut());
+	}
 }
