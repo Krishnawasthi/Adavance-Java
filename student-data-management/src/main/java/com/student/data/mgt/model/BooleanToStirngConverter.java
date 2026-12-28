@@ -18,10 +18,16 @@ public class BooleanToStirngConverter implements AttributeConverter<Boolean, Str
 
 	@Override
 	public Boolean convertToEntityAttribute(String s) {
-	   if(s == null) return null;
-		return "yes".equalsIgnoreCase(s);
-	}
-	
-	
+		  if (s == null) return null;
 
+		    if (s.equalsIgnoreCase("yes")) {
+		        return true;
+		    } else if (s.equalsIgnoreCase("no")) {
+		        return false;
+		    }
+
+		    throw new IllegalArgumentException("Invalid value: " + s);
+	
+	
+	}
 }
